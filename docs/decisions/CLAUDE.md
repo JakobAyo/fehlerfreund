@@ -66,5 +66,6 @@ Status meanings for records: `draft` = proposed and not yet agreed, `active` = a
 - [Use OpenRouter as the model provider](0002-use-openrouter-as-the-model-provider.md) — All model calls go through the OpenRouter API so cheap and expensive models can be swapped and compared by configuration.
 - [Put a cheap gate model in front of the mentor](0003-put-a-cheap-gate-model-in-front-of-the-mentor.md) — A very cheap model scores each message first and the mentor model is called only when the score is below the threshold.
 - [Make the correctness threshold configurable](0004-make-the-correctness-threshold-configurable.md) — The gate's skip threshold is a configuration value with a default of 90 percent, not a fixed constant.
+- [Record usage and cost in a local SQLite database](0005-record-usage-and-cost-in-a-local-sqlite-database.md) — Every request and every model call is stored locally in SQLite with model, tokens, cost and latency, so spend and quality can be analysed later.
 
 <!-- docs-index:end -->

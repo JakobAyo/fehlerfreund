@@ -31,12 +31,13 @@ Numbered decision records (ADRs). Why the project is the way it is, one decision
 - [Use OpenRouter as the model provider](decisions/0002-use-openrouter-as-the-model-provider.md) — All model calls go through the OpenRouter API so cheap and expensive models can be swapped and compared by configuration.
 - [Put a cheap gate model in front of the mentor](decisions/0003-put-a-cheap-gate-model-in-front-of-the-mentor.md) — A very cheap model scores each message first and the mentor model is called only when the score is below the threshold.
 - [Make the correctness threshold configurable](decisions/0004-make-the-correctness-threshold-configurable.md) — The gate's skip threshold is a configuration value with a default of 90 percent, not a fixed constant.
+- [Record usage and cost in a local SQLite database](decisions/0005-record-usage-and-cost-in-a-local-sqlite-database.md) — Every request and every model call is stored locally in SQLite with model, tokens, cost and latency, so spend and quality can be analysed later.
 
 ### [operations/](operations/CLAUDE.md)
 
 How it is installed and run: systemd and Windows service setup, secrets, logs, cost monitoring.
 
-- (empty)
+- [Cost and usage KPIs](operations/cost-and-usage-kpis.md) `[draft]` — The KPIs worth tracking (spend, gate savings, cost per mistake, latency, errors) and SQL queries to compute them from the local database.
 
 ### [product/](product/CLAUDE.md)
 
@@ -60,6 +61,6 @@ What was tried and learned: model experiments, cost versus quality, gate accurac
 
 How it is built: background service, invocation, gate-to-mentor pipeline, OpenRouter client, configuration.
 
-- (empty)
+- [Usage and cost tracking](system-design/usage-and-cost-tracking.md) `[draft]` — SQLite schema for requests, model calls and mistakes, and how the pipeline fills it from OpenRouter's usage data.
 
 <!-- docs-index:end -->

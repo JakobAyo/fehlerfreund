@@ -14,6 +14,7 @@ How it is built: background service, invocation, gate-to-mentor pipeline, OpenRo
 - The gate-to-mentor pipeline and the configurable correctness threshold
 - OpenRouter client, model routing and the configuration schema
 - Differences between the Linux and Windows implementations
+- The local database: schema for messages, corrections, mistakes and model usage
 
 ## What does not belong here
 
@@ -26,6 +27,6 @@ How it is built: background service, invocation, gate-to-mentor pipeline, OpenRo
 
 ## Contents
 
-- (empty)
+- [Usage and cost tracking](usage-and-cost-tracking.md) `[draft]` — SQLite schema for requests, model calls and mistakes, and how the pipeline fills it from OpenRouter's usage data.
 
 <!-- docs-index:end -->

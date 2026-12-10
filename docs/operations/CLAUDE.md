@@ -18,11 +18,12 @@ How it is installed and run: systemd and Windows service setup, secrets, logs, c
 
 - Why the service is designed this way (system-design/)
 - The configuration schema itself (system-design/)
+- The database schema (system-design/)
 
 <!-- docs-index:start -->
 
 ## Contents
 
-- (empty)
+- [Cost and usage KPIs](cost-and-usage-kpis.md) `[draft]` — The KPIs worth tracking (spend, gate savings, cost per mistake, latency, errors) and SQL queries to compute them from the local database.
 
 <!-- docs-index:end -->
