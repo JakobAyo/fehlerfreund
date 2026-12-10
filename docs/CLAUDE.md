@@ -1,0 +1,65 @@
+---
+title: Fehlerfreund documentation
+summary: Index of the documentation tree. Start here to find which folder holds what.
+---
+
+# Fehlerfreund documentation
+
+Fehlerfreund is a background LLM agent (Linux first, Windows second) that takes a German message the user is writing, returns the corrected version, lists each mistake and explains the grammar behind it. It follows the 80/20 principle: learning German from one's own mistakes in real messages. A cheap gate model scores the message first and skips the mentor model when the text is already above a configurable correctness threshold; all models are called through OpenRouter so cheap and expensive models can be compared.
+
+## How to use this index
+
+- Each folder below covers exactly one concern. Read the folder's `CLAUDE.md` first; it states what belongs there and lists every file with a one-line summary.
+- Open a file only when its summary matches what you need. Do not read the whole tree.
+- Every decision that shaped this project is recorded in `decisions/` as a numbered record. Check there before changing an established approach.
+
+## Conventions
+
+- Folder and file names are kebab-case. Decision records are `NNNN-short-title.md`.
+- Every document starts with frontmatter: `title`, `summary`, `status` (draft, active, deprecated, superseded), `updated` (YYYY-MM-DD).
+- The index sections between the `docs-index` markers are generated. Edit the text outside them; regenerate the rest with `build_index.py`.
+
+<!-- docs-index:start -->
+
+## Index
+
+### [decisions/](decisions/CLAUDE.md)
+
+Numbered decision records (ADRs). Why the project is the way it is, one decision per file.
+
+- [Adopt a concern-based documentation structure](decisions/0001-adopt-documentation-structure.md) — Documentation is split into one folder per concern, each indexed by a CLAUDE.md, with decisions recorded as numbered records.
+- [Use OpenRouter as the model provider](decisions/0002-use-openrouter-as-the-model-provider.md) — All model calls go through the OpenRouter API so cheap and expensive models can be swapped and compared by configuration.
+- [Put a cheap gate model in front of the mentor](decisions/0003-put-a-cheap-gate-model-in-front-of-the-mentor.md) — A very cheap model scores each message first and the mentor model is called only when the score is below the threshold.
+- [Make the correctness threshold configurable](decisions/0004-make-the-correctness-threshold-configurable.md) — The gate's skip threshold is a configuration value with a default of 90 percent, not a fixed constant.
+
+### [operations/](operations/CLAUDE.md)
+
+How it is installed and run: systemd and Windows service setup, secrets, logs, cost monitoring.
+
+- (empty)
+
+### [product/](product/CLAUDE.md)
+
+What Fehlerfreund should do: correction output, teaching approach, requirements and roadmap.
+
+- (empty)
+
+### [prompts/](prompts/CLAUDE.md)
+
+What each model is told: gate and mentor prompts, scoring rubric, output schemas.
+
+- (empty)
+
+### [research/](research/CLAUDE.md)
+
+What was tried and learned: model experiments, cost versus quality, gate accuracy.
+
+- (empty)
+
+### [system-design/](system-design/CLAUDE.md)
+
+How it is built: background service, invocation, gate-to-mentor pipeline, OpenRouter client, configuration.
+
+- (empty)
+
+<!-- docs-index:end -->
