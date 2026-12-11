@@ -27,6 +27,7 @@ How it is built: background service, invocation, gate-to-mentor pipeline, OpenRo
 
 ## Contents
 
+- [Linux desktop integration](linux-desktop-integration.md) `[draft]` — Hotkey, primary selection, on-demand Quickshell UI and Python check command on Hyprland, plus the JSON result contract between them.
 - [Usage and cost tracking](usage-and-cost-tracking.md) `[draft]` — SQLite schema for requests, model calls and mistakes, and how the pipeline fills it from OpenRouter's usage data.
 
 <!-- docs-index:end -->

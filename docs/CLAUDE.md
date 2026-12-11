@@ -32,6 +32,8 @@ Numbered decision records (ADRs). Why the project is the way it is, one decision
 - [Put a cheap gate model in front of the mentor](decisions/0003-put-a-cheap-gate-model-in-front-of-the-mentor.md) — A very cheap model scores each message first and the mentor model is called only when the score is below the threshold.
 - [Make the correctness threshold configurable](decisions/0004-make-the-correctness-threshold-configurable.md) — The gate's skip threshold is a configuration value with a default of 90 percent, not a fixed constant.
 - [Record usage and cost in a local SQLite database](decisions/0005-record-usage-and-cost-in-a-local-sqlite-database.md) — Every request and every model call is stored locally in SQLite with model, tokens, cost and latency, so spend and quality can be analysed later.
+- [Check text only on an explicit hotkey](decisions/0006-check-text-only-on-an-explicit-hotkey.md) — Fehlerfreund reads text only when the user selects it and presses a hotkey; it never captures keystrokes, watches typing or writes into other windows.
+- [Build the Linux UI as a standalone Quickshell config](decisions/0007-build-the-linux-ui-as-a-standalone-quickshell-config.md) — The toast and window are a standalone, on-demand Quickshell config calling the Python command, not a DMS plugin, to avoid depending on DMS.
 - [Use main, develop and feature branches](decisions/0008-use-main-develop-and-feature-branches.md) — Feature branches squash-merge into develop and only develop merges into main, with a merge commit, so main always holds the latest release.
 - [Cut releases with release-please on develop](decisions/0009-cut-releases-with-release-please-on-develop.md) — release-please keeps a release PR open against develop that writes the changelog, version and tag when merged; a workflow then opens the develop-to-main PR.
 
@@ -46,7 +48,7 @@ How it is installed and run: systemd and Windows service setup, secrets, logs, c
 
 What Fehlerfreund should do: correction output, teaching approach, requirements and roadmap.
 
-- (empty)
+- [Check flow and correction view](product/check-and-correction-view.md) `[draft]` — What the user does and sees: select text, press a hotkey, get a toast, open a floating window with red/green corrections and a mini-lesson per mistake.
 
 ### [prompts/](prompts/CLAUDE.md)
 
@@ -64,6 +66,7 @@ What was tried and learned: model experiments, cost versus quality, gate accurac
 
 How it is built: background service, invocation, gate-to-mentor pipeline, OpenRouter client, configuration.
 
+- [Linux desktop integration](system-design/linux-desktop-integration.md) `[draft]` — Hotkey, primary selection, on-demand Quickshell UI and Python check command on Hyprland, plus the JSON result contract between them.
 - [Usage and cost tracking](system-design/usage-and-cost-tracking.md) `[draft]` — SQLite schema for requests, model calls and mistakes, and how the pipeline fills it from OpenRouter's usage data.
 
 <!-- docs-index:end -->

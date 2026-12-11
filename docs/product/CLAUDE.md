@@ -24,6 +24,6 @@ What Fehlerfreund should do: correction output, teaching approach, requirements 
 
 ## Contents
 
-- (empty)
+- [Check flow and correction view](check-and-correction-view.md) `[draft]` — What the user does and sees: select text, press a hotkey, get a toast, open a floating window with red/green corrections and a mini-lesson per mistake.
 
 <!-- docs-index:end -->
