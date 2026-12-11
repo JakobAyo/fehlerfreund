@@ -36,6 +36,11 @@ Numbered decision records (ADRs). Why the project is the way it is, one decision
 - [Build the Linux UI as a standalone Quickshell config](decisions/0007-build-the-linux-ui-as-a-standalone-quickshell-config.md) — The toast and window are a standalone, on-demand Quickshell config calling the Python command, not a DMS plugin, to avoid depending on DMS.
 - [Use main, develop and feature branches](decisions/0008-use-main-develop-and-feature-branches.md) — Feature branches squash-merge into develop and only develop merges into main, with a merge commit, so main always holds the latest release.
 - [Cut releases with release-please on develop](decisions/0009-cut-releases-with-release-please-on-develop.md) — release-please keeps a release PR open against develop that writes the changelog, version and tag when merged; a workflow then opens the develop-to-main PR.
+- [Version prompts as frozen folders with a draft](decisions/0010-version-prompts-as-frozen-folders-with-a-draft.md) — Prompts live in numbered folders frozen on release plus one free draft; every call stores the version label and a content fingerprint whose full text the database keeps.
+- [Write lessons in German](decisions/0011-write-lessons-in-german.md) — Mistake titles, rules, lessons, examples and search terms are written in German, so the lessons are themselves German practice.
+- [Show search terms instead of curated links](decisions/0012-show-search-terms-instead-of-curated-links.md) — Lessons offer German search terms to look up, not links; the curated link list is dropped and the result's links field stays empty.
+- [Call OpenRouter with a small own client](decisions/0013-call-openrouter-with-a-small-own-client.md) — The pipeline calls OpenRouter's chat endpoint directly and validates answers with pydantic, instead of using an LLM framework, so raw responses, cost and cache fields stay fully visible.
+- [Compare models and prompts with a built-in command](decisions/0014-compare-models-and-prompts-with-a-built-in-command.md) — fehlerfreund compare runs one message through several models or prompt versions with the real pipeline code and opens a side-by-side HTML report; promptfoo was rejected.
 
 ### [operations/](operations/CLAUDE.md)
 
@@ -54,7 +59,7 @@ What Fehlerfreund should do: correction output, teaching approach, requirements 
 
 What each model is told: gate and mentor prompts, scoring rubric, output schemas.
 
-- (empty)
+- [Prompt versioning](prompts/prompt-versioning.md) `[draft]` — How gate and mentor prompts are stored, tuned in a draft, released as frozen numbered versions, fingerprinted, compared and traced in the database.
 
 ### [research/](research/CLAUDE.md)
 
@@ -66,6 +71,7 @@ What was tried and learned: model experiments, cost versus quality, gate accurac
 
 How it is built: background service, invocation, gate-to-mentor pipeline, OpenRouter client, configuration.
 
+- [Check pipeline](system-design/check-pipeline.md) `[draft]` — The Python command behind a check: config and key, gate and mentor calls via a small OpenRouter client, versioned prompts, validation, errors and timeouts, and the compare command.
 - [Linux desktop integration](system-design/linux-desktop-integration.md) `[draft]` — Hotkey, primary selection, on-demand Quickshell UI and Python check command on Hyprland, plus the JSON result contract between them.
 - [Usage and cost tracking](system-design/usage-and-cost-tracking.md) `[draft]` — SQLite schema for requests, model calls and mistakes, and how the pipeline fills it from OpenRouter's usage data.
 

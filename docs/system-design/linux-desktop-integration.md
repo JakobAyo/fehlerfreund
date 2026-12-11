@@ -11,7 +11,7 @@ What the user sees: [check-and-correction-view](../product/check-and-correction-
 
 ## Scope of this design
 
-This design covers the desktop side: hotkeys, reading the text, the Quickshell UI, colors, and the interface to the Python command. It is built and tested against a **stand-in `fehlerfreund` command** that follows the result contract below and returns sample results. The real pipeline (gate and mentor prompts, model and config choices, the curated link list, the language of the explanations, the database changes) gets its own design and replaces the stand-in without changing the UI.
+This design covers the desktop side: hotkeys, reading the text, the Quickshell UI, colors, and the interface to the Python command. It is built and tested against a **stand-in `fehlerfreund` command** that follows the result contract below and returns sample results. The real pipeline is designed in [check-pipeline](check-pipeline.md) and replaces the stand-in without changing the UI. It dropped the curated link list ([0012](../decisions/0012-show-search-terms-instead-of-curated-links.md)), writes lessons in German ([0011](../decisions/0011-write-lessons-in-german.md)), and adds a few fields to the result (marked below).
 
 ## Target environment
 
@@ -93,7 +93,7 @@ Text is read once per check and never kept anywhere but in the database (subject
 
 ### "Check anyway"
 
-The "looks good" toast has a **Check anyway** button. The UI still holds `original` from the result, because the selection has been cleared, so it runs `fehlerfreund check --json --force --stdin` and writes that text to the command's stdin. With `--force`:
+The "looks good" toast has a **Check anyway** button. The UI still holds `original` from the result, because the selection has been cleared, so it runs `fehlerfreund check --json --force --stdin --source <source> --repeat-of <request_id>` (both from the earlier result) and writes that text to the command's stdin. With `--force`:
 
 - the gate still runs and its score is recorded, because the gate false-pass KPI compares the gate's score with what the mentor finds;
 - the mentor runs regardless of the score;
@@ -149,7 +149,7 @@ Annotated: the `//` comments are not part of the output.
   "status": "ok",                      // ok | empty_selection | error
   "forced": false,                     // true when run with --force
   "request_id": 123,                   // requests.id, null if nothing was stored
-  "source": "primary",                 // primary | clipboard
+  "source": "primary",                 // primary | clipboard | stdin
   "outcome": "corrected",              // skipped (gate passed it) | corrected
   "original": "ich habe gestern mit der Chef gesprochen, weil das Projekt ist fertig.",
   "corrected": "ich habe gestern mit dem Chef gesprochen, weil das Projekt fertig ist.",
@@ -166,21 +166,24 @@ Annotated: the `//` comments are not part of the output.
     {
       "id": 1,
       "category": "case",
+      "category_label": "Kasus",         // added by check-pipeline
       "title": "mit + Dativ",
       "original": "mit der Chef",
       "correction": "mit dem Chef",
-      "short": "„mit“ always takes the dative, so der Chef becomes dem Chef.",
-      "lesson": "„mit“ belongs to the prepositions that always take the dative: aus, bei, mit, nach, seit, von, zu …",
+      "short": "Nach „mit“ steht immer der Dativ: der Chef → dem Chef.",
+      "lesson": "„mit“ gehört zu den Präpositionen, die immer den Dativ verlangen: aus, bei, mit, nach, seit, von, zu …",
       "examples": ["Ich fahre mit dem Bus.", "Sie spricht mit ihrer Mutter."],
-      "links": [{ "title": "Präpositionen mit Dativ", "url": "https://…" }],
+      "links": [],                      // always empty, see 0012
       "keywords": ["Dativpräpositionen", "mit + Dativ Übungen"]
     }
   ],
-  "gate": { "score": 62, "threshold": 90, "model": "…" },
-  "mentor": { "model": "…" },          // null when the gate skipped the mentor
+  "gate": { "score": 62, "threshold": 90, "model": "…",
+            "prompt": { "version": "v2", "fingerprint": "8d02af" } },     // prompt added by check-pipeline
+  "mentor": { "model": "…",
+              "prompt": { "version": "draft", "fingerprint": "3f2a1c" } }, // null when the gate skipped the mentor
   "cost_usd": 0.0031,
   "latency_ms": 4200,
-  "error": null                        // or { "kind": "network|auth|model|timeout|internal", "message": "…" }
+  "error": null                        // or { "kind": "network|auth|model|timeout|input|internal", "message": "…" }
 }
 ```
 
@@ -188,15 +191,13 @@ Rules:
 
 - When `outcome` is `skipped`: `corrected` equals `original`, `segments` holds one `same` segment, and `mistakes` is empty.
 - `segments` is a word-level diff of `original` against `corrected`, computed in Python. Concatenating the `same` and `del` texts gives `original`. Concatenating the `same` and `ins` texts gives `corrected`. The `mistake` field on a segment is optional: it links a change to a mistake block when the command can match them.
-- `links` contains only URLs from the curated link list. The model never writes a URL. How the curated list is keyed and chosen from is decided with the mentor prompt (`prompts/`). `links` may be empty, and the UI then shows only the keywords. The stand-in command returns some mistakes with links and some without, so both cases get exercised.
+- `links` is always empty for now ([0012](../decisions/0012-show-search-terms-instead-of-curated-links.md)); the UI then shows only the keywords. The UI still renders links if a later version fills them, so the stand-in command returns some mistakes with links and some without, and both cases get exercised. The model never writes a URL.
+- `gate.score` is `null` when the gate failed and the mentor ran anyway.
 - `error.message` is a sentence the UI can show as is.
 
 ## Effects on other documents
 
-- **Mentor output schema (`prompts/`)** has to return, per mistake, `title`, `short`, `lesson`, `examples` and `keywords`, plus a choice from the curated link list.
-- **Database ([usage-and-cost-tracking](usage-and-cost-tracking.md))** stores `category`, `original`, `correction` and `explanation` per mistake. It needs columns for the new fields, or one JSON column holding the full mistake object. Analysing model quality later also benefits from storing each model's raw response. Both belong to the pipeline design.
-- **`requests.source`** takes `primary` or `clipboard` for Linux hotkey checks.
-- **The pipeline** must support `--force` (gate runs and is recorded, mentor always runs, `forced_mentor = 1`), `--stdin`, and the grace period before the first network call.
+All handled by [check-pipeline](check-pipeline.md): the mentor output schema, the database changes ([usage-and-cost-tracking](usage-and-cost-tracking.md)), `requests.source`, and `--force`, `--stdin` and the grace period in the pipeline.
 
 ## Left to the builder
 

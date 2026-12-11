@@ -24,6 +24,6 @@ What each model is told: gate and mentor prompts, scoring rubric, output schemas
 
 ## Contents
 
-- (empty)
+- [Prompt versioning](prompt-versioning.md) `[draft]` — How gate and mentor prompts are stored, tuned in a draft, released as frozen numbered versions, fingerprinted, compared and traced in the database.
 
 <!-- docs-index:end -->

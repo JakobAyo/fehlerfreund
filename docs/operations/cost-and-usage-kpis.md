@@ -27,6 +27,7 @@ sqlite3 ~/.local/share/fehlerfreund/fehlerfreund.db
 | Mistakes per 100 words | Is my German improving? | `SUM(mistake_count) * 100 / SUM(message_words)` per week |
 | Top mistake categories | What should I study next? | Count of `mistakes` by `category` |
 | Tokens per call | Are prompts getting bloated? | Mean prompt and completion tokens by role and `prompt_version` |
+| Cache hit rate | Is the static system prompt being cached? | `SUM(cached_tokens) / SUM(prompt_tokens)` by model and prompt fingerprint |
 | Latency p50 / p95 | How long do I wait? | Percentiles of `total_latency_ms` by outcome |
 | Error rate | How reliable is each model? | Share of `model_calls` with `status != 'ok'` by model |
 | Gate false-pass rate | Is the gate hiding mistakes? | Of requests with `forced_mentor = 1` and a gate score at or above threshold, share where the mentor still found mistakes |
@@ -34,6 +35,20 @@ sqlite3 ~/.local/share/fehlerfreund/fehlerfreund.db
 The false-pass rate only has data when messages the gate would have passed are sent through the mentor anyway, either forced by the user or sampled during a `research/` experiment.
 
 ## Queries
+
+All KPIs describe real use, so leave out runs of `fehlerfreund compare`: filter on `requests.kind = 'check'` (for `model_calls`, join to `requests`). Add that filter to each query below that reads `requests`.
+
+Cache hit rate by model and prompt version, real checks only:
+
+```sql
+SELECT c.model, c.role, c.prompt_version, c.prompt_fingerprint,
+       COUNT(*) AS calls,
+       ROUND(SUM(COALESCE(c.cached_tokens, 0)) * 100.0 / NULLIF(SUM(c.prompt_tokens), 0), 1) AS cache_hit_pct
+FROM model_calls c JOIN requests r ON r.id = c.request_id
+WHERE r.kind = 'check' AND c.status = 'ok'
+GROUP BY c.model, c.role, c.prompt_fingerprint
+ORDER BY calls DESC;
+```
 
 Spend per month, by model and role:
 

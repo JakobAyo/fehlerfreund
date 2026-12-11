@@ -71,5 +71,10 @@ Status meanings for records: `draft` = proposed and not yet agreed, `active` = a
 - [Build the Linux UI as a standalone Quickshell config](0007-build-the-linux-ui-as-a-standalone-quickshell-config.md) — The toast and window are a standalone, on-demand Quickshell config calling the Python command, not a DMS plugin, to avoid depending on DMS.
 - [Use main, develop and feature branches](0008-use-main-develop-and-feature-branches.md) — Feature branches squash-merge into develop and only develop merges into main, with a merge commit, so main always holds the latest release.
 - [Cut releases with release-please on develop](0009-cut-releases-with-release-please-on-develop.md) — release-please keeps a release PR open against develop that writes the changelog, version and tag when merged; a workflow then opens the develop-to-main PR.
+- [Version prompts as frozen folders with a draft](0010-version-prompts-as-frozen-folders-with-a-draft.md) — Prompts live in numbered folders frozen on release plus one free draft; every call stores the version label and a content fingerprint whose full text the database keeps.
+- [Write lessons in German](0011-write-lessons-in-german.md) — Mistake titles, rules, lessons, examples and search terms are written in German, so the lessons are themselves German practice.
+- [Show search terms instead of curated links](0012-show-search-terms-instead-of-curated-links.md) — Lessons offer German search terms to look up, not links; the curated link list is dropped and the result's links field stays empty.
+- [Call OpenRouter with a small own client](0013-call-openrouter-with-a-small-own-client.md) — The pipeline calls OpenRouter's chat endpoint directly and validates answers with pydantic, instead of using an LLM framework, so raw responses, cost and cache fields stay fully visible.
+- [Compare models and prompts with a built-in command](0014-compare-models-and-prompts-with-a-built-in-command.md) — fehlerfreund compare runs one message through several models or prompt versions with the real pipeline code and opens a side-by-side HTML report; promptfoo was rejected.
 
 <!-- docs-index:end -->

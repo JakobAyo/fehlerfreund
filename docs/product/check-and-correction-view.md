@@ -47,25 +47,25 @@ Fehlerfreund never types into or changes the user's window. The user pastes the 
 │ ich habe gestern mit ~~der~~ dem Chef gesprochen, weil das │
 │ Projekt ~~ist fertig~~ fertig ist. …      [⧉ Copy corrected]│
 │                                                            │
-│ ① mit + Dativ                                 case     ▾   │
-│   „mit“ always takes the dative …  (short rule)            │
-│   Deeper explanation of the pattern …                      │
-│   More examples            │ Go deeper                     │
-│   Ich fahre mit dem Bus.   │ Präpositionen mit Dativ ↗     │
-│   Sie spricht mit ihrer …  │ Search: [Dativpräpositionen]  │
+│ ① mit + Dativ                                Kasus     ▾   │
+│   Nach „mit“ steht immer der Dativ …  (short rule)         │
+│   Ausführlichere Erklärung des Musters …                   │
+│   Mehr Beispiele           │ Nachschlagen                  │
+│   Ich fahre mit dem Bus.   │ [Dativpräpositionen]          │
+│   Sie spricht mit ihrer …  │ [mit + Dativ Übungen]         │
 │                                                            │
-│ ② Verb goes last after „weil“             word order  ▸    │
+│ ② Verb am Ende nach „weil“               Verbposition  ▸    │
 │                                                            │
-│ gate 62 % · 2 calls · 0.31 ¢ · 4.2 s                       │
+│ gate 62 % · gate v2 · mentor draft·3f2a1c · 0.31 ¢ · 4.2 s │
 └────────────────────────────────────────────────────────────┘
 ```
 
 - **The corrected text, shown as a diff of the user's own text:** removed or wrong words are red and struck through, and inserted or corrected words are green.
 - **Copy corrected** puts the full corrected text on the clipboard.
-- **One block per mistake:** a short title, a category, a short rule, and a "mini-lesson" with a deeper explanation, two or three example sentences, links and search keywords. The first mistake is expanded and the rest are collapsed.
-- **Links** come from a curated list of grammar pages, never invented by the model. They open in the default browser. When a mistake has no links, only the search keywords are shown.
+- **One block per mistake:** a short title, a category, a short rule, and a "mini-lesson" with a deeper explanation, two or three example sentences and search keywords, all in German ([0011](../decisions/0011-write-lessons-in-german.md)). The first mistake is expanded and the rest are collapsed.
+- **No links** ([0012](../decisions/0012-show-search-terms-instead-of-curated-links.md)). The search keywords tell the user what to look up.
 - **Search keywords** are German grammar terms the user can look up. Clicking one opens a web search for it in the default browser.
-- **A small footer** shows the gate score, the number of model calls, the cost and the time taken.
+- **A small footer** shows the gate score, the prompt version and model behind the result, the cost and the time taken. A draft prompt shows its fingerprint too (`draft·3f2a1c`), so while tuning prompts the user knows which version they are judging.
 - **Esc** closes the window. So does the close button.
 
 ## Non-goals
