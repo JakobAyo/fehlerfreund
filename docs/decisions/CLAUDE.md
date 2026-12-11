@@ -67,5 +67,7 @@ Status meanings for records: `draft` = proposed and not yet agreed, `active` = a
 - [Put a cheap gate model in front of the mentor](0003-put-a-cheap-gate-model-in-front-of-the-mentor.md) — A very cheap model scores each message first and the mentor model is called only when the score is below the threshold.
 - [Make the correctness threshold configurable](0004-make-the-correctness-threshold-configurable.md) — The gate's skip threshold is a configuration value with a default of 90 percent, not a fixed constant.
 - [Record usage and cost in a local SQLite database](0005-record-usage-and-cost-in-a-local-sqlite-database.md) — Every request and every model call is stored locally in SQLite with model, tokens, cost and latency, so spend and quality can be analysed later.
+- [Use main, develop and feature branches](0008-use-main-develop-and-feature-branches.md) — Feature branches squash-merge into develop and only develop merges into main, with a merge commit, so main always holds the latest release.
+- [Cut releases with release-please on develop](0009-cut-releases-with-release-please-on-develop.md) — release-please keeps a release PR open against develop that writes the changelog, version and tag when merged; a workflow then opens the develop-to-main PR.
 
 <!-- docs-index:end -->

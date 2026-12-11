@@ -32,11 +32,14 @@ Numbered decision records (ADRs). Why the project is the way it is, one decision
 - [Put a cheap gate model in front of the mentor](decisions/0003-put-a-cheap-gate-model-in-front-of-the-mentor.md) — A very cheap model scores each message first and the mentor model is called only when the score is below the threshold.
 - [Make the correctness threshold configurable](decisions/0004-make-the-correctness-threshold-configurable.md) — The gate's skip threshold is a configuration value with a default of 90 percent, not a fixed constant.
 - [Record usage and cost in a local SQLite database](decisions/0005-record-usage-and-cost-in-a-local-sqlite-database.md) — Every request and every model call is stored locally in SQLite with model, tokens, cost and latency, so spend and quality can be analysed later.
+- [Use main, develop and feature branches](decisions/0008-use-main-develop-and-feature-branches.md) — Feature branches squash-merge into develop and only develop merges into main, with a merge commit, so main always holds the latest release.
+- [Cut releases with release-please on develop](decisions/0009-cut-releases-with-release-please-on-develop.md) — release-please keeps a release PR open against develop that writes the changelog, version and tag when merged; a workflow then opens the develop-to-main PR.
 
 ### [operations/](operations/CLAUDE.md)
 
 How it is installed and run: systemd and Windows service setup, secrets, logs, cost monitoring.
 
+- [CI gates and releases](operations/ci-and-releases.md) `[draft]` — GitHub Actions plan for when code exists: merge gates on develop and main, main/develop/feature branching, and release-please writing the changelog and tags.
 - [Cost and usage KPIs](operations/cost-and-usage-kpis.md) `[draft]` — The KPIs worth tracking (spend, gate savings, cost per mistake, latency, errors) and SQL queries to compute them from the local database.
 
 ### [product/](product/CLAUDE.md)
